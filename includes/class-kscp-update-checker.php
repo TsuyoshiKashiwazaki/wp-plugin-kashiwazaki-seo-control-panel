@@ -66,6 +66,15 @@ class KSCP_Update_Checker {
 		$installed_t    = $this->installed_themes();
 		$items          = array();
 
+		// 現行名の正規化キー（旧名が別の現行項目と重なるときは旧名側を使わない）。
+		$current_keys = array();
+		foreach ( $targets as $t ) {
+			$current_keys[ self::normalize_slug( $t['slug'] ) ] = true;
+			if ( ! empty( $t['repo'] ) ) {
+				$current_keys[ self::normalize_slug( $t['repo'] ) ] = true;
+			}
+		}
+
 		foreach ( $targets as $t ) {
 			$slug = $t['slug'];
 			$type = isset( $t['type'] ) ? $t['type'] : 'plugin';
@@ -79,14 +88,35 @@ class KSCP_Update_Checker {
 					self::normalize_slug( $repo ),
 				)
 			);
+			// 現行名で見つからなければ、リポジトリの改名前の名前（former_slugs）で探す。
+			$former_keys = array();
+			if ( ! empty( $t['former_slugs'] ) && is_array( $t['former_slugs'] ) ) {
+				foreach ( $t['former_slugs'] as $former ) {
+					$fk = self::normalize_slug( $former );
+					if ( '' !== $fk && ! isset( $current_keys[ $fk ] ) && ! in_array( $fk, $keys, true ) ) {
+						$former_keys[] = $fk;
+					}
+				}
+			}
 			$installed_version = '';
 			$installed_active  = false;
+			$installed_as      = '';
 			$map = ( 'theme' === $type ) ? $installed_t : $installed_p;
 			foreach ( $keys as $k ) {
 				if ( '' !== $k && isset( $map[ $k ] ) ) {
 					$installed_version = $map[ $k ]['version'];
 					$installed_active  = ! empty( $map[ $k ]['active'] );
 					break;
+				}
+			}
+			if ( '' === $installed_version ) {
+				foreach ( array_unique( $former_keys ) as $k ) {
+					if ( isset( $map[ $k ] ) ) {
+						$installed_version = $map[ $k ]['version'];
+						$installed_active  = ! empty( $map[ $k ]['active'] );
+						$installed_as      = isset( $map[ $k ]['dir'] ) ? (string) $map[ $k ]['dir'] : $k;
+						break;
+					}
 				}
 			}
 			// 自身は実行中の定数から確実に取得（実行できている＝有効）。
@@ -142,6 +172,7 @@ class KSCP_Update_Checker {
 				'is_self'           => ! empty( $t['is_self'] ),
 				'installed_version' => $installed_version,
 				'installed_active'  => $installed_active,
+				'installed_as'      => $installed_as,
 				'latest_version'    => $latest_version,
 				'version_source'    => 'manifest',
 				'status'            => $status,
@@ -398,7 +429,7 @@ class KSCP_Update_Checker {
 	 */
 	private static function collect_candidate( &$canon, &$fallback, $dir, $key, $ver, $active = false ) {
 		$is_canonical = ( self::normalize_slug( $dir, false ) === $key );
-		$entry        = array( 'version' => $ver, 'active' => (bool) $active );
+		$entry        = array( 'version' => $ver, 'active' => (bool) $active, 'dir' => (string) $dir );
 		if ( $is_canonical ) {
 			$target =& $canon;
 		} else {

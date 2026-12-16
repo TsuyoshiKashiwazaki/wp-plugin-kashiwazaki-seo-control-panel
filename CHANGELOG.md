@@ -2,6 +2,16 @@
 
 本プロジェクトの主な変更点を記録します。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) に準拠し、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用します。
 
+## [1.0.3] - 2026-12-16
+
+### Fixed
+
+- リポジトリ名が変わったプラグイン/テーマを、改名前の名前のディレクトリで導入しているサイトで「未インストール」と表示していた問題を修正。マニフェストに載る改名前の名前（`former_slugs`）でも照合し、導入済みのバージョンと最新版を比べて更新をお知らせする。現在の名前のディレクトリが見つかる場合は、そちらを優先する。
+
+### Changed
+
+- 改名前の名前で照合した行には「改名前の名前（ディレクトリ名）で導入されています」と表示する。
+
 ## [1.0.2] - 2026-07-02
 
 ### Added
@@ -56,6 +66,7 @@
 - 作者ニュース最新 6 件の表示。
 - マニフェスト取得結果の Transient キャッシュ（取得失敗時も直前の良好データを保持）。
 
+[1.0.3]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-control-panel/releases/tag/v1.0.3
 [1.0.2]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-control-panel/releases/tag/v1.0.2
 [1.0.1]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-control-panel/releases/tag/v1.0.1
 [1.0.0]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-control-panel/releases/tag/v1.0.0

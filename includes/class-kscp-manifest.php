@@ -196,8 +196,35 @@ class KSCP_Manifest {
 			'versions'       => $this->sanitize_versions( isset( $raw['versions'] ) ? $raw['versions'] : array() ),
 			'html_url'       => isset( $raw['html_url'] ) ? esc_url_raw( $raw['html_url'] ) : '',
 			'download_url'   => isset( $raw['download_url'] ) ? esc_url_raw( $raw['download_url'] ) : '',
+			'former_slugs'   => $this->sanitize_former_slugs( isset( $raw['former_slugs'] ) ? $raw['former_slugs'] : array() ),
 		);
 		return $entry;
+	}
+
+	/**
+	 * リポジトリの改名前の名前一覧を検証（slug と同じ文字種、最大 20 件）。
+	 *
+	 * @param mixed $raw 生データ。
+	 * @return array
+	 */
+	private function sanitize_former_slugs( $raw ) {
+		if ( ! is_array( $raw ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $raw as $name ) {
+			if ( ! is_string( $name ) ) {
+				continue;
+			}
+			$name = preg_replace( '/[^A-Za-z0-9._\-]/', '', $name );
+			if ( '' !== $name && ! in_array( $name, $out, true ) ) {
+				$out[] = $name;
+			}
+			if ( count( $out ) >= 20 ) {
+				break;
+			}
+		}
+		return $out;
 	}
 
 	/**

@@ -141,6 +141,17 @@ foreach ( $kscp_items as $kscp_it ) {
 								<?php endif; ?>
 							</span>
 							<span class="kscp-slug"><?php echo esc_html( $kscp_it['slug'] ); ?></span>
+							<?php if ( ! empty( $kscp_it['installed_as'] ) ) : ?>
+								<span class="kscp-slug">
+									<?php
+									printf(
+										/* translators: %s: installed directory name */
+										esc_html__( '改名前の名前（%s）で導入されています', 'kashiwazaki-seo-control-panel' ),
+										esc_html( $kscp_it['installed_as'] )
+									);
+									?>
+								</span>
+							<?php endif; ?>
 						</span>
 					</td>
 					<td class="kscp-col-ver">
