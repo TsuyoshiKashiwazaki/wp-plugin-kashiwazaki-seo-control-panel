@@ -152,6 +152,7 @@
 }
 .kscp-chip--security { background: #d63638; }
 .kscp-chip--bug { background: #dba617; }
+.kscp-chip--added { background: #7a3fc0; }
 .kscp-chip--update { background: #3582c4; }
 .kscp-pill {
 	display: inline-block;
@@ -296,6 +297,7 @@
 }
 .kscp-dw-badge--security { color: #d63638; }
 .kscp-dw-badge--bug { color: #b45309; }
+.kscp-dw-badge--added { color: #7a3fc0; }
 .kscp-dw-badge--update { color: #1d4ed8; }
 .kscp-dw-badge .dashicons { font-size: 14px; width: 14px; height: 14px; }
 .kscp-dw-cta {
@@ -334,6 +336,7 @@
 }
 .kscp-dw-dot--security { background: #d63638; }
 .kscp-dw-dot--bug { background: #dba617; }
+.kscp-dw-dot--added { background: #7a3fc0; }
 .kscp-dw-dot--update { background: #3582c4; }
 .kscp-dw-name {
 	flex: 1 1 auto;
@@ -359,6 +362,7 @@
 }
 .kscp-dw-tag--security { background: #d63638; }
 .kscp-dw-tag--bug { background: #dba617; }
+.kscp-dw-tag--added { background: #7a3fc0; }
 .kscp-dw-tag--update { background: #3582c4; }
 .kscp-dw-ver {
 	flex: 0 0 auto;

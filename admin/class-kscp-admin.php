@@ -118,6 +118,7 @@ class KSCP_Admin {
 		$updates  = (int) $summary['updates'];
 		$security = (int) $summary['security'];
 		$bug      = (int) $summary['bug'];
+		$added    = (int) $summary['added'];
 		$feature  = (int) $summary['feature'];
 
 		if ( empty( $status['items'] ) ) {
@@ -152,7 +153,7 @@ class KSCP_Admin {
 			echo '<div class="kscp-dw-hero">';
 			echo '<span class="kscp-dw-num">' . esc_html( number_format_i18n( $updates ) ) . '</span>';
 			echo '<div class="kscp-dw-text"><span class="kscp-dw-title">' . esc_html__( '件の更新があります', 'kashiwazaki-seo-control-panel' ) . '</span>';
-			if ( $security > 0 || $bug > 0 || $feature > 0 ) {
+			if ( $security > 0 || $bug > 0 || $added > 0 || $feature > 0 ) {
 				echo '<span class="kscp-dw-badges">';
 				if ( $security > 0 ) {
 					echo '<span class="kscp-dw-badge kscp-dw-badge--security"><span class="dashicons dashicons-shield-alt"></span>' . sprintf(
@@ -166,6 +167,13 @@ class KSCP_Admin {
 						/* translators: %d: number of bug-fix updates */
 						esc_html__( 'バグ修正 %d 件', 'kashiwazaki-seo-control-panel' ),
 						$bug
+					) . '</span>';
+				}
+				if ( $added > 0 ) {
+					echo '<span class="kscp-dw-badge kscp-dw-badge--added"><span class="dashicons dashicons-plus-alt"></span>' . sprintf(
+						/* translators: %d: number of updates that add new features */
+						esc_html__( '追加 %d 件', 'kashiwazaki-seo-control-panel' ),
+						$added
 					) . '</span>';
 				}
 				if ( $feature > 0 ) {

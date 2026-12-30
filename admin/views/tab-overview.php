@@ -207,7 +207,7 @@ foreach ( $kscp_items as $kscp_it ) {
 		</tbody>
 	</table>
 	<p class="kscp-note">
-		<?php echo esc_html__( '※ 「更新のお知らせ」欄の色は更新の種類を表します（赤=セキュリティ / 黄=バグ修正 / 青=機能）。本バージョンは検知・通知・GitHub への誘導を行い、監視対象の自動更新は行いません（本体自身の更新を除く）。', 'kashiwazaki-seo-control-panel' ); ?>
+		<?php echo esc_html__( '※ 「更新のお知らせ」欄の色は更新の種類を表します（赤=セキュリティ / 黄=バグ修正 / 紫=追加 / 青=機能）。本バージョンは検知・通知・GitHub への誘導を行い、監視対象の自動更新は行いません（本体自身の更新を除く）。', 'kashiwazaki-seo-control-panel' ); ?>
 	</p>
 	<?php endif; ?>
 

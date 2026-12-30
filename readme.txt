@@ -5,7 +5,7 @@ Plugin URI: https://www.tsuyoshikashiwazaki.jp
 Tags: github, update, security, control-panel
 Requires at least: 5.8
 Requires PHP: 7.2
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,11 @@ WordPress 公式ディレクトリ未申請のプラグイン/テーマは標準
 本バージョンは更新の「検知・通知・GitHub への誘導」までを行います。監視対象プラグイン/テーマの自動更新は行いません（本体自身の更新を除く）。
 
 == Changelog ==
+
+= 1.0.4 =
+* 更新の種類に「追加」を新設。CHANGELOG.md の「Added」「追加」の見出しに書かれた新機能に、紫の「追加」の印を付ける（これまでは「機能」と表示していた）。
+* ダッシュボードウィジェットの件数の内訳に「追加」を加えた。
+* 「機能」の印は、既存機能の変更・非推奨・削除などを表すようにした。
 
 = 1.0.3 =
 * リポジトリ名が変わったプラグイン/テーマを、改名前の名前のディレクトリで導入しているサイトでも照合できるようにした（これまでは「未インストール」と表示されていた）。改名前の名前で照合した行には、その旨を表示する。

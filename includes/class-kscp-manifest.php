@@ -17,6 +17,9 @@ class KSCP_Manifest {
 
 	const TRANSIENT = 'kscp_manifest_data';
 
+	/** 更新の種類（表示順）。security=セキュリティ / bug=バグ修正 / added=追加 / update=機能。 */
+	const UPDATE_TYPES = array( 'security', 'bug', 'added', 'update' );
+
 	/** @var KSCP_Settings */
 	private $settings;
 
@@ -228,7 +231,21 @@ class KSCP_Manifest {
 	}
 
 	/**
-	 * バージョン別タイプ一覧を検証（version + types[security|bug|update]）。
+	 * 更新の種類の一覧から、知っている種類だけを表示順で返す。
+	 *
+	 * @param mixed $raw 生データ。
+	 * @return array
+	 */
+	private function sanitize_types( $raw ) {
+		if ( ! is_array( $raw ) ) {
+			return array();
+		}
+		return array_values( array_intersect( self::UPDATE_TYPES, array_filter( $raw, 'is_string' ) ) );
+	}
+
+	/**
+	 * バージョン別タイプ一覧を検証（version + types[security|bug|added|update]）。
+	 * 種類は kinds（4 種類）から読み、無いマニフェストでは types（3 種類）で代替する。
 	 *
 	 * @param mixed $raw 生データ。
 	 * @return array
@@ -237,8 +254,7 @@ class KSCP_Manifest {
 		if ( ! is_array( $raw ) ) {
 			return array();
 		}
-		$allowed = array( 'security', 'bug', 'update' );
-		$out     = array();
+		$out = array();
 		foreach ( $raw as $v ) {
 			if ( ! is_array( $v ) || empty( $v['version'] ) ) {
 				continue;
@@ -247,15 +263,10 @@ class KSCP_Manifest {
 			if ( '' === $ver ) {
 				continue;
 			}
-			$types = array();
-			if ( ! empty( $v['types'] ) && is_array( $v['types'] ) ) {
-				foreach ( $v['types'] as $t ) {
-					if ( in_array( (string) $t, $allowed, true ) ) {
-						$types[] = (string) $t;
-					}
-				}
+			$types = $this->sanitize_types( isset( $v['kinds'] ) ? $v['kinds'] : array() );
+			if ( empty( $types ) ) {
+				$types = $this->sanitize_types( isset( $v['types'] ) ? $v['types'] : array() );
 			}
-			$types = array_values( array_unique( $types ) );
 			if ( empty( $types ) ) {
 				$types = array( 'update' );
 			}

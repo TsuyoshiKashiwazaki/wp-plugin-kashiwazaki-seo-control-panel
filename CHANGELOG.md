@@ -2,6 +2,17 @@
 
 本プロジェクトの主な変更点を記録します。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) に準拠し、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用します。
 
+## [1.0.4] - 2026-12-30
+
+### Added
+
+- 更新の種類に「追加」を新設。CHANGELOG.md の「Added」「追加」の見出しに書かれた新機能に、紫の「追加」の印を付ける。
+- ダッシュボードウィジェットの件数の内訳に「追加」を加えた。
+
+### Changed
+
+- 「機能」の印は、既存機能の変更・非推奨・削除などを表すようにした。これまで「機能」と表示していた新機能の追加は「追加」と表示する。
+
 ## [1.0.3] - 2026-12-16
 
 ### Fixed
@@ -66,6 +77,7 @@
 - 作者ニュース最新 6 件の表示。
 - マニフェスト取得結果の Transient キャッシュ（取得失敗時も直前の良好データを保持）。
 
+[1.0.4]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-control-panel/releases/tag/v1.0.4
 [1.0.3]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-control-panel/releases/tag/v1.0.3
 [1.0.2]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-control-panel/releases/tag/v1.0.2
 [1.0.1]: https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-control-panel/releases/tag/v1.0.1

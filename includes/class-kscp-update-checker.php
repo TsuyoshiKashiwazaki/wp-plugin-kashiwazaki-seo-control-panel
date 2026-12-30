@@ -132,7 +132,7 @@ class KSCP_Update_Checker {
 			$status   = $this->resolve_status( $installed_version, $latest_version );
 			$extra_kw = ( ! empty( $t['severity_keywords'] ) && is_array( $t['severity_keywords'] ) ) ? $t['severity_keywords'] : array();
 
-			// 更新タイプ（security / bug / update）。1 更新が複数タイプを持ちうる。
+			// 更新タイプ（security / bug / added / update）。1 更新が複数タイプを持ちうる。
 			// 導入版〜最新版の間に含まれる各バージョンのタイプを合成する。
 			$types = array();
 			if ( 'update-available' === $status ) {
@@ -158,9 +158,8 @@ class KSCP_Update_Checker {
 						|| $this->is_security_update( $changelog . ' ' . $latest_version, $extra_kw );
 					$types[] = $fallback_sec ? 'security' : 'update';
 				}
-				// 表示順を security > bug > update に正規化。
-				$order = array( 'security', 'bug', 'update' );
-				$types = array_values( array_intersect( $order, array_unique( $types ) ) );
+				// 表示順を security > bug > added > update に正規化。
+				$types = array_values( array_intersect( KSCP_Manifest::UPDATE_TYPES, $types ) );
 			}
 			$is_sec = in_array( 'security', $types, true );
 
@@ -220,7 +219,7 @@ class KSCP_Update_Checker {
 	 * 更新ありの件数サマリ。
 	 *
 	 * @param array|null $status 省略時は保存済み。
-	 * @return array {updates, security, total}
+	 * @return array {updates, security, bug, added, feature, total}
 	 */
 	public function summarize( $status = null ) {
 		if ( null === $status ) {
@@ -229,6 +228,7 @@ class KSCP_Update_Checker {
 		$updates  = 0;
 		$security = 0;
 		$bug      = 0;
+		$added    = 0;
 		$feature  = 0;
 		$total    = 0;
 		foreach ( $status['items'] as $it ) {
@@ -242,6 +242,9 @@ class KSCP_Update_Checker {
 				if ( in_array( 'bug', $types, true ) ) {
 					$bug++;
 				}
+				if ( in_array( 'added', $types, true ) ) {
+					$added++;
+				}
 				if ( in_array( 'update', $types, true ) ) {
 					$feature++;
 				}
@@ -251,6 +254,7 @@ class KSCP_Update_Checker {
 			'updates'  => $updates,
 			'security' => $security,
 			'bug'      => $bug,
+			'added'    => $added,
 			'feature'  => $feature,
 			'total'    => $total,
 		);
@@ -258,7 +262,7 @@ class KSCP_Update_Checker {
 
 	/**
 	 * 更新タイプの表示メタ（順序・ラベル・CSS 修飾子）を返す共有ヘルパー。
-	 * 1 更新が複数タイプを持つ場合、security > bug > update の順で返す。
+	 * 1 更新が複数タイプを持つ場合、security > bug > added > update の順で返す。
 	 *
 	 * @param array $item ステータス項目。
 	 * @return array 各要素 {key, label, short, mod}。
@@ -279,6 +283,11 @@ class KSCP_Update_Checker {
 				'short' => __( 'バグ修正', 'kashiwazaki-seo-control-panel' ),
 				'mod'   => 'bug',
 			),
+			'added'    => array(
+				'label' => __( '追加', 'kashiwazaki-seo-control-panel' ),
+				'short' => __( '追加', 'kashiwazaki-seo-control-panel' ),
+				'mod'   => 'added',
+			),
 			'update'   => array(
 				'label' => __( '機能', 'kashiwazaki-seo-control-panel' ),
 				'short' => __( '機能', 'kashiwazaki-seo-control-panel' ),
@@ -286,7 +295,7 @@ class KSCP_Update_Checker {
 			),
 		);
 		$out = array();
-		foreach ( array( 'security', 'bug', 'update' ) as $k ) {
+		foreach ( KSCP_Manifest::UPDATE_TYPES as $k ) {
 			if ( in_array( $k, $types, true ) ) {
 				$out[] = array( 'key' => $k ) + $meta[ $k ];
 			}
